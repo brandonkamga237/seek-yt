@@ -4,7 +4,6 @@ import { MotionConfig, motion, type Variants } from 'motion/react'
 import { Chat } from './components/Chat'
 import { Layout } from './components/Layout'
 import { Splash } from './components/Splash'
-import { Stickers } from './components/Stickers'
 
 const POINTS = ['Décris ton besoin en langage naturel', 'Niveau, langue, durée, style : tout compte', 'Chaque créateur est expliqué']
 
@@ -73,7 +72,6 @@ export default function App() {
               transition={{ type: 'spring', stiffness: 160, damping: 20, delay: 0.15 }}
             >
               <Chat loading={phase !== 'ready'} />
-              <Stickers show={phase === 'ready'} />
             </motion.div>
           </div>
         </section>
