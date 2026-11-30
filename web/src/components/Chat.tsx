@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Composer } from './Composer'
+import { ChatSkeleton } from './ChatSkeleton'
 import { MessageBubble, TypingBubble } from './MessageBubble'
 import { newId, OFFLINE_REPLY, SUGGESTIONS, WELCOME, type ChatMessage } from '../lib/chat'
 
@@ -8,7 +9,7 @@ import { newId, OFFLINE_REPLY, SUGGESTIONS, WELCOME, type ChatMessage } from '..
  * Chat shell only: nothing is sent anywhere. The "agent" answers with a fixed
  * offline notice until the API and the LLM are plugged in.
  */
-export function Chat() {
+export function Chat({ loading = false }: { loading?: boolean }) {
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME])
   const [typing, setTyping] = useState(false)
   const endRef = useRef<HTMLDivElement>(null)
@@ -40,11 +41,12 @@ export function Chat() {
       <div className="panel-bar">
         <div className="dots" aria-hidden><i /><i /><i /></div>
         <span className="mono text-sm font-medium">seek-yt / chat</span>
-        <button className="btn btn-outline btn-sm ml-auto" onClick={reset} disabled={fresh && !typing} aria-label="Nouvelle conversation">
+        <button className="btn btn-outline btn-sm ml-auto" onClick={reset} disabled={loading || (fresh && !typing)} aria-label="Nouvelle conversation">
           <RotateCcw size={15} /> <span className="max-sm:hidden">Nouveau</span>
         </button>
       </div>
 
+      {loading ? <ChatSkeleton /> : (
       <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4 sm:p-5" aria-live="polite">
         {messages.map((m) => (
           <MessageBubble key={m.id} message={m} offline={m.text === OFFLINE_REPLY} />
@@ -59,8 +61,9 @@ export function Chat() {
         )}
         <div ref={endRef} />
       </div>
+      )}
 
-      <Composer onSend={send} disabled={typing} />
+      <Composer onSend={send} disabled={typing || loading} />
     </div>
   )
 }
