@@ -8,7 +8,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b-[2.5px] border-ink bg-bg">
         <div className="wrap flex h-[72px] items-center justify-between">
           <Logo />
-          <span className="tag !bg-yellow !text-[13px]"><span className="size-2 rounded-full bg-ink" /> Prototype · sans compte</span>
+          <button type="button" className="btn">Se connecter</button>
         </div>
       </header>
       <main id="main">{children}</main>
