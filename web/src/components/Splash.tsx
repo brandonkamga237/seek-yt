@@ -140,7 +140,7 @@ export function Splash({ onReveal, onDone }: { onReveal: () => void; onDone: () 
             ))}
           </div>
           <p data-fade className="mono mt-1 text-center text-[13px] uppercase tracking-[.08em] text-ink-2 sm:text-sm">
-            Les bons créateurs tech, trouvés pour toi
+            Les créateurs YouTube tech faits pour toi
           </p>
           <div data-fade className="mt-8 flex w-[min(360px,80vw)] items-center gap-3">
             <div className="h-[22px] flex-1 overflow-hidden rounded-lg border-2 border-ink bg-paper">
