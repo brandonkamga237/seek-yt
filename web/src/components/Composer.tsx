@@ -31,8 +31,8 @@ export function Composer({ onSend, disabled }: { onSend: (text: string) => void;
           if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit() }
         }}
       />
-      <button type="submit" className="btn !min-h-[46px] !px-4" disabled={!canSend} aria-label="Envoyer">
-        <ArrowUp size={20} strokeWidth={3} />
+      <button type="submit" className="btn group !min-h-[46px] !px-4" disabled={!canSend} aria-label="Envoyer">
+        <ArrowUp size={20} strokeWidth={3} className="transition-transform duration-200 group-enabled:group-hover:-translate-y-1 group-active:-translate-y-2" />
       </button>
     </form>
   )
