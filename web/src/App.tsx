@@ -5,7 +5,11 @@ import { Chat } from './components/Chat'
 import { Layout } from './components/Layout'
 import { Splash } from './components/Splash'
 
-const POINTS = ['Décris ton besoin en langage naturel', 'Niveau, langue, durée, style : tout compte', 'Chaque créateur est expliqué']
+const POINTS = [
+  'Trouve les créateurs qui correspondent à tes objectifs',
+  'Choisis selon ton niveau, ta langue et ta façon d’apprendre',
+  'Découvre pourquoi chaque créateur mérite ton attention',
+]
 
 type Phase = 'intro' | 'loading' | 'ready'
 
@@ -49,7 +53,7 @@ export default function App() {
                 <motion.span variants={stamp} custom={1} className="mark mark-pink">parlent</motion.span>.
               </motion.h1>
               <motion.p variants={rise} className="mx-auto mt-4 max-w-[520px] text-[17px] text-ink-2 max-lg:hidden lg:mx-0">
-                Dis ce que tu veux apprendre. L’agent trouve les chaînes YouTube les plus pertinentes et t’explique pourquoi.
+                Dis-nous ce que tu souhaites apprendre. Découvre les créateurs YouTube qui peuvent t’aider à progresser, avec des recommandations adaptées à tes objectifs et des explications pour faire le bon choix.
               </motion.p>
               <ul className="mt-5 hidden flex-col gap-2 text-[15px] font-semibold lg:flex">
                 {POINTS.map((c) => (
