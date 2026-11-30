@@ -45,17 +45,17 @@ export default function App() {
       {splash && <Splash onReveal={reveal} onDone={() => setSplash(false)} />}
       <Layout show={started}>
         <section className="wrap flex min-h-[calc(100dvh-72px-80px)] items-center py-6">
-          <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:items-center lg:gap-10">
+          <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,470px)_minmax(0,1fr)] lg:items-center lg:gap-10">
             <motion.div className="text-center lg:text-left" variants={stack} initial="hidden" animate={started ? 'show' : 'hidden'}>
               <motion.span variants={rise} className="tag !text-[13px] max-sm:hidden"><CirclePlay size={16} strokeWidth={2.5} /> Créateurs YouTube · 100 % tech</motion.span>
-              <motion.h1 variants={rise} className="text-[clamp(32px,4.6vw,56px)] sm:mt-4">
+              <motion.h1 variants={rise} className="text-[clamp(32px,4.4vw,52px)] lg:text-[clamp(34px,3.7vw,46px)] sm:mt-4">
                 Trouve les créateurs <motion.span variants={stamp} custom={0} className="mark mark-yellow">YouTube tech</motion.span> qui te{' '}
                 <motion.span variants={stamp} custom={1} className="mark mark-pink">parlent</motion.span>.
               </motion.h1>
               <motion.p variants={rise} className="mx-auto mt-4 max-w-[520px] text-[16px] leading-snug text-ink-2 max-lg:hidden lg:mx-0">
                 Dis-nous ce que tu souhaites apprendre. Découvre les créateurs YouTube qui peuvent t’aider à progresser, avec des recommandations adaptées à tes objectifs et des explications pour faire le bon choix.
               </motion.p>
-              <ul className="mt-5 hidden flex-col gap-2 text-[15px] font-semibold lg:flex">
+              <ul className="mt-5 hidden flex-col gap-2 text-[14px] font-semibold lg:flex">
                 {POINTS.map((c) => (
                   <motion.li key={c} variants={rise} className="flex items-center gap-2">
                     <motion.span
