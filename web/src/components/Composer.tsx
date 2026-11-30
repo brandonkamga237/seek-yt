@@ -25,7 +25,7 @@ export function Composer({ onSend, disabled }: { onSend: (text: string) => void;
         maxLength={1000}
         placeholder="Ex : je veux apprendre Docker, niveau débutant, en français…"
         aria-label="Ton message"
-        className="field-area max-h-40 min-h-[46px] flex-1 resize-none rounded-xl border-[2.5px] border-ink bg-paper px-3.5 py-2.5 text-[16px] font-semibold placeholder:font-medium placeholder:text-muted"
+        className="field-sizing-content max-h-40 min-h-[46px] flex-1 resize-none rounded-xl border-[2.5px] border-ink bg-paper px-3.5 py-2.5 text-[16px] font-semibold placeholder:font-medium placeholder:text-muted"
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit() }
