@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
+import { motion } from 'motion/react'
 import { Composer } from './Composer'
 import { ChatSkeleton } from './ChatSkeleton'
 import { MessageBubble, TypingBubble } from './MessageBubble'
@@ -41,8 +42,8 @@ export function Chat({ loading = false }: { loading?: boolean }) {
       <div className="panel-bar">
         <div className="dots" aria-hidden><i /><i /><i /></div>
         <span className="mono text-sm font-medium">seek-yt / chat</span>
-        <button className="btn btn-outline btn-sm ml-auto" onClick={reset} disabled={loading || (fresh && !typing)} aria-label="Nouvelle conversation">
-          <RotateCcw size={15} /> <span className="max-sm:hidden">Nouveau</span>
+        <button className="btn btn-outline btn-sm group ml-auto" onClick={reset} disabled={loading || (fresh && !typing)} aria-label="Nouvelle conversation">
+          <RotateCcw size={15} className="transition-transform duration-500 group-hover:-rotate-[360deg]" /> <span className="max-sm:hidden">Nouveau</span>
         </button>
       </div>
 
@@ -53,11 +54,25 @@ export function Chat({ loading = false }: { loading?: boolean }) {
         ))}
         {typing && <TypingBubble />}
         {fresh && !typing && (
-          <div className="mt-1 flex flex-wrap gap-2 pl-[46px]">
+          <motion.div
+            className="mt-1 flex flex-wrap gap-2 pl-[46px]"
+            initial="hidden"
+            animate="show"
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.35 } } }}
+          >
             {SUGGESTIONS.map((s) => (
-              <button key={s} className="chip cursor-pointer text-left transition hover:bg-yellow" onClick={() => send(s)}>{s}</button>
+              <motion.button
+                key={s}
+                className="chip cursor-pointer text-left transition-colors hover:bg-yellow"
+                variants={{ hidden: { opacity: 0, y: 12, scale: 0.9 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 380, damping: 18 } } }}
+                whileHover={{ y: -3, rotate: -1.5 }}
+                whileTap={{ scale: 0.94 }}
+                onClick={() => send(s)}
+              >
+                {s}
+              </motion.button>
             ))}
-          </div>
+          </motion.div>
         )}
         <div ref={endRef} />
       </div>
