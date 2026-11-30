@@ -125,3 +125,13 @@ h3 { letter-spacing: -.02em; font-weight: 750; }
   animation: shimmer 1.4s var(--ease) infinite;
 }
 .skeleton-line { height: 12px; border: 2px solid var(--color-ink); border-radius: 6px; }
+
+/* Slowly drifting dot grid behind the page */
+@keyframes drift { to { background-position: 28px 28px; } }
+.bg-dots {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgb(21 21 21 / .14) 1.6px, transparent 1.7px);
+  background-size: 28px 28px;
+  animation: drift 6s linear infinite;
+  mask-image: radial-gradient(ellipse at 50% 40%, transparent 35%, #000 100%);
+}

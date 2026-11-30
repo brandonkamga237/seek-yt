@@ -38,6 +38,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <div className="bg-dots" aria-hidden />
       {splash && <Splash onReveal={reveal} onDone={() => setSplash(false)} />}
       <Layout show={started}>
         <section className="wrap flex min-h-[calc(100dvh-72px-80px)] items-center py-6">
