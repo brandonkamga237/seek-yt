@@ -134,11 +134,11 @@ export function Splash({ onReveal, onDone }: { onReveal: () => void; onDone: () 
           <div data-mark className="opacity-0 drop-shadow-[6px_6px_0_var(--color-ink)]">
             <LogoMark className="size-[104px] sm:size-[128px]" />
           </div>
-          <h1 className="mt-6 flex overflow-hidden pb-[0.12em] text-[clamp(56px,13vw,132px)] font-extrabold leading-[0.95] tracking-[-0.06em]" aria-label={WORD}>
+          <div className="mt-6 flex overflow-hidden pb-[0.12em] text-[clamp(56px,13vw,132px)] font-extrabold leading-[0.95] tracking-[-0.06em]" aria-hidden>
             {WORD.split('').map((c, i) => (
               <span key={i} data-letter aria-hidden className="inline-block">{c}</span>
             ))}
-          </h1>
+          </div>
           <p data-fade className="mono mt-1 text-center text-[13px] uppercase tracking-[.08em] text-ink-2 sm:text-sm">
             Les bons créateurs tech, trouvés pour toi
           </p>
