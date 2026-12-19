@@ -83,19 +83,19 @@ CREATE TABLE content_type (
 -- =====================================================
 
 CREATE TABLE channel_domain (
-    id_channel UUID NOT NULL,
-    id_domain UUID NOT NULL,
+    channel_id UUID NOT NULL,
+    domain_id UUID NOT NULL,
 
     CONSTRAINT pk_channel_domain
-        PRIMARY KEY (id_channel, id_domain),
+        PRIMARY KEY (channel_id, domain_id),
 
     CONSTRAINT fk_channel_domain_channel
-        FOREIGN KEY (id_channel)
+        FOREIGN KEY (channel_id)
         REFERENCES channel(id)
         ON DELETE CASCADE,
 
     CONSTRAINT fk_channel_domain_domain
-        FOREIGN KEY (id_domain)
+        FOREIGN KEY (domain_id)
         REFERENCES domain(id)
         ON DELETE CASCADE
 );
@@ -106,19 +106,19 @@ CREATE TABLE channel_domain (
 -- =====================================================
 
 CREATE TABLE channel_technology (
-    id_channel UUID NOT NULL,
-    id_technology UUID NOT NULL,
+    channel_id UUID NOT NULL,
+    technology_id UUID NOT NULL,
 
     CONSTRAINT pk_channel_technology
-        PRIMARY KEY (id_channel, id_technology),
+        PRIMARY KEY (channel_id, technology_id),
 
     CONSTRAINT fk_channel_technology_channel
-        FOREIGN KEY (id_channel)
+        FOREIGN KEY (channel_id)
         REFERENCES channel(id)
         ON DELETE CASCADE,
 
     CONSTRAINT fk_channel_technology_technology
-        FOREIGN KEY (id_technology)
+        FOREIGN KEY (technology_id)
         REFERENCES technology(id)
         ON DELETE CASCADE
 );
@@ -129,19 +129,19 @@ CREATE TABLE channel_technology (
 -- =====================================================
 
 CREATE TABLE channel_level (
-    id_channel UUID NOT NULL,
-    id_level UUID NOT NULL,
+    channel_id UUID NOT NULL,
+    level_id UUID NOT NULL,
 
     CONSTRAINT pk_channel_level
-        PRIMARY KEY (id_channel, id_level),
+        PRIMARY KEY (channel_id, level_id),
 
     CONSTRAINT fk_channel_level_channel
-        FOREIGN KEY (id_channel)
+        FOREIGN KEY (channel_id)
         REFERENCES channel(id)
         ON DELETE CASCADE,
 
     CONSTRAINT fk_channel_level_level
-        FOREIGN KEY (id_level)
+        FOREIGN KEY (level_id)
         REFERENCES level(id)
         ON DELETE CASCADE
 );
@@ -152,19 +152,19 @@ CREATE TABLE channel_level (
 -- =====================================================
 
 CREATE TABLE channel_content_type (
-    id_channel UUID NOT NULL,
-    id_content_type UUID NOT NULL,
+    channel_id UUID NOT NULL,
+    content_type_id UUID NOT NULL,
 
     CONSTRAINT pk_channel_content_type
-        PRIMARY KEY (id_channel, id_content_type),
+        PRIMARY KEY (channel_id, content_type_id),
 
     CONSTRAINT fk_channel_content_type_channel
-        FOREIGN KEY (id_channel)
+        FOREIGN KEY (channel_id)
         REFERENCES channel(id)
         ON DELETE CASCADE,
 
     CONSTRAINT fk_channel_content_type_content_type
-        FOREIGN KEY (id_content_type)
+        FOREIGN KEY (content_type_id)
         REFERENCES content_type(id)
         ON DELETE CASCADE
 );
@@ -178,13 +178,13 @@ CREATE INDEX idx_channel_language
     ON channel(language_id);
 
 CREATE INDEX idx_channel_domain_domain
-    ON channel_domain(id_domain);
+    ON channel_domain(domain_id);
 
 CREATE INDEX idx_channel_technology_technology
-    ON channel_technology(id_technology);
+    ON channel_technology(technology_id);
 
 CREATE INDEX idx_channel_level_level
-    ON channel_level(id_level);
+    ON channel_level(level_id);
 
 CREATE INDEX idx_channel_content_type_content_type
-    ON channel_content_type(id_content_type);
+    ON channel_content_type(content_type_id);

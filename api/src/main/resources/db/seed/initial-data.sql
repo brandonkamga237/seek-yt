@@ -63,7 +63,7 @@ WHERE NOT EXISTS (
 
 
 -- 7. CHANNEL DOMAINS
-INSERT INTO channel_domain (id_channel, id_domain)
+INSERT INTO channel_domain (channel_id, domain_id)
 SELECT c.id, d.id
 FROM (VALUES
     ('Java Brains', 'Backend Development'),
@@ -76,7 +76,7 @@ ON CONFLICT DO NOTHING;
 
 
 -- 8. CHANNEL TECHNOLOGIES
-INSERT INTO channel_technology (id_channel, id_technology)
+INSERT INTO channel_technology (channel_id, technology_id)
 SELECT c.id, t.id
 FROM (VALUES
     ('Java Brains', 'Java'),
@@ -91,7 +91,7 @@ ON CONFLICT DO NOTHING;
 
 
 -- 9. CHANNEL LEVELS
-INSERT INTO channel_level (id_channel, id_level)
+INSERT INTO channel_level (channel_id, level_id)
 SELECT c.id, l.id
 FROM (VALUES
     ('Java Brains', 'Beginner'),
@@ -107,7 +107,7 @@ ON CONFLICT DO NOTHING;
 
 
 -- 10. CHANNEL CONTENT TYPES
-INSERT INTO channel_content_type (id_channel, id_content_type)
+INSERT INTO channel_content_type (channel_id, content_type_id)
 SELECT c.id, ct.id
 FROM (VALUES
     ('Java Brains', 'Tutorials'),
