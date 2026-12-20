@@ -27,7 +27,7 @@ public class Language {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false, unique = true, length = 15)
+    @Column(nullable = false, unique = true, length = 100)
     private String name;
 
     @Column(nullable = false, unique = true, length = 10)

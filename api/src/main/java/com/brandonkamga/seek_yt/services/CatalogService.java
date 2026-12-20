@@ -11,7 +11,7 @@ public interface CatalogService {
     
     List<Language> findAllLanguages();
     List<Domain> findAllDomains();
-    List<ContentType> findAllcContentTypes();
+    List<ContentType> findAllContentTypes();
     List<Technology> findAllTechnologies();
     
 }

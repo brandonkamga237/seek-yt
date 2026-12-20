@@ -1,3 +1,4 @@
+
 package com.brandonkamga.seek_yt.services.impl;
 
 import java.util.List;
@@ -20,7 +21,7 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class CatalogSericeImpl implements CatalogService{
+public class CatalogServiceImpl implements CatalogService {
 
     private final LanguageRepository languageRepository;
     private final DomainRepository domainRepository;
@@ -38,13 +39,12 @@ public class CatalogSericeImpl implements CatalogService{
     }
 
     @Override
-    public List<ContentType> findAllcContentTypes() {
-        return  contentTypeRepository.findAll();
+    public List<ContentType> findAllContentTypes() {
+        return contentTypeRepository.findAll();
     }
 
     @Override
     public List<Technology> findAllTechnologies() {
         return technologyRepository.findAll();
     }
-    
 }

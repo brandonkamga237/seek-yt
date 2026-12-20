@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.brandonkamga.seek_yt.entity.Channel;
 
 public interface ChannelRepository extends JpaRepository<Channel, UUID>{
-    
+
+    boolean existsByChannelUrl(String channelUrl);
 }
 
