@@ -1,6 +1,7 @@
 
 package com.brandonkamga.seek_yt.services.impl;
 
+import com.brandonkamga.seek_yt.repository.LevelRepository;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -9,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.brandonkamga.seek_yt.entity.ContentType;
 import com.brandonkamga.seek_yt.entity.Domain;
 import com.brandonkamga.seek_yt.entity.Language;
+import com.brandonkamga.seek_yt.entity.Level;
 import com.brandonkamga.seek_yt.entity.Technology;
 import com.brandonkamga.seek_yt.repository.ContentTypeRepository;
 import com.brandonkamga.seek_yt.repository.DomainRepository;
@@ -23,10 +25,12 @@ import lombok.RequiredArgsConstructor;
 @Transactional(readOnly = true)
 public class CatalogServiceImpl implements CatalogService {
 
+    private final LevelRepository levelRepository;
     private final LanguageRepository languageRepository;
     private final DomainRepository domainRepository;
     private final TechnologyRepository technologyRepository;
     private final ContentTypeRepository contentTypeRepository;
+
 
     @Override
     public List<Language> findAllLanguages() {
@@ -46,5 +50,10 @@ public class CatalogServiceImpl implements CatalogService {
     @Override
     public List<Technology> findAllTechnologies() {
         return technologyRepository.findAll();
+    }
+
+    @Override
+    public List<Level> findAllLevels() {
+        return  levelRepository.findAll();
     }
 }
